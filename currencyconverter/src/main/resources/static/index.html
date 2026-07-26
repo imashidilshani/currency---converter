@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>💱 Currency Converter</h1>
+    <p class="subtitle">Convert currencies easily</p>
+
+    <!-- Converter Section -->
+    <div class="form-box">
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount" title="Amount to convert">
+
+        <label for="fromCurrency">From Currency</label>
+        <select id="fromCurrency" title="Select source currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="LKR">LKR</option>
+        </select>
+
+        <label for="toCurrency">To Currency</label>
+        <select id="toCurrency" title="Select target currency">
+            <option value="LKR">LKR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+        </select>
+
+        <button onclick="convertCurrency()">Convert</button>
+        <h2 id="result"></h2> 
+    </div>
+
+    <!-- History Section -->
+    <div class="history-box">
+        <div class="filter-box">
+            <h3>🔍 Filter History</h3>
+            
+            <label for="filterFrom">From:</label>
+            <select id="filterFrom" title="Filter from currency">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="LKR">LKR</option>
+            </select>
+
+            <label for="filterTo">To:</label>
+            <select id="filterTo" title="Filter to currency">
+                <option value="LKR">LKR</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+            </select>
+
+            <button onclick="filterHistory()">Apply Filter</button>
+            <button onclick="loadHistory()" class="secondary-btn">Show All</button>
+        </div>
+
+        <h2>📋 Conversion History</h2>
+        <button onclick="loadHistory()">View History</button>
+
+        <div class="table-container">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th scope="col">Amount</th>
+                        <th scope="col">From</th>
+                        <th scope="col">To</th>
+                        <th scope="col">Converted</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <!-- History will appear here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

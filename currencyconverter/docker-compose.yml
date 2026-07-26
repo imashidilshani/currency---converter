@@ -1,0 +1,34 @@
+services:
+  # 1. Database Container
+  mongodb:
+    image: mongo:latest
+    container_name: currency_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # 2. Backend API Container
+  backend-api:
+    build: .
+    container_name: currency_api_container
+    ports:
+      - "8083:8083" 
+    environment:
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/currency_db
+    depends_on:
+      - mongodb
+
+  # 3. Frontend Client Container
+  frontend-client:
+    image: nginx:alpine
+    container_name: currency_client_container
+    ports:
+      - "80:80" 
+    volumes:
+      - ./src/main/resources/static:/usr/share/nginx/html
+    depends_on:
+      - backend-api
+
+volumes:
+  mongo_data:
